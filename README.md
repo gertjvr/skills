@@ -13,14 +13,25 @@ Both are manual only (`disable-model-invocation: true`). Run them with `/create-
 
 ## Install
 
-Copy a skill's folder into your agent's skills directory. For Claude Code, that's `~/.claude/skills/` for every project, or `.claude/skills/` in one repository:
+Install with the [skills CLI](https://github.com/vercel-labs/skills). It asks which skills and which agents to install for:
 
 ```bash
-git clone https://github.com/gertjvr/skills.git
-cp -r skills/skills/create-mise-worktree-setup skills/skills/maintain-mise-worktree-setup ~/.claude/skills/
+npx skills add gertjvr/skills
 ```
+
+Or install both skills for Claude Code in one go, for every project (`-g`):
+
+```bash
+npx skills add gertjvr/skills --skill create-mise-worktree-setup maintain-mise-worktree-setup -a claude-code -g
+```
+
+Leave out `-g` to install into the current project instead. Run `npx skills add gertjvr/skills --list` to see what's available.
 
 ## Background
 
 - [Running Parallel AI Coding Agents Without Conflicts](https://blog.gertjvr.com/articles/2026/parallel-agent-workflow/)
 - [Demo repository](https://github.com/gertjvr/demo-parallel-agent-workflow)
+
+## License
+
+[MIT](LICENSE)
