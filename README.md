@@ -27,6 +27,16 @@ npx skills add gertjvr/skills --skill create-mise-worktree-setup maintain-mise-w
 
 Leave out `-g` to install into the current project instead. Run `npx skills add gertjvr/skills --list` to see what's available.
 
+### Security audit
+
+The installer may show a **High Risk** rating from Snyk. That comes from a skills.sh audit of the first commit, run on 3 December 2026, before the fix in `dcb22f8`. Back then Snyk flagged how the skills handled secret values (W007) and commit messages (W011), and the fix addressed both.
+
+A scan of the current skills with [Snyk Agent Scan](https://github.com/snyk/agent-scan) v0.7.2 finds one low-rated issue per skill (W013, 100/1000). It flags that the skills change local development configuration, which is their purpose. Destructive commands run only in a disposable proof clone, or after you confirm them. To check it yourself, run this with a Snyk API token set:
+
+```bash
+SNYK_TOKEN=... uvx snyk-agent-scan@latest scan ./skills --skills
+```
+
 ## Background
 
 - [Running Parallel AI Coding Agents Without Conflicts](https://blog.gertjvr.com/articles/2026/parallel-agent-workflow/)
