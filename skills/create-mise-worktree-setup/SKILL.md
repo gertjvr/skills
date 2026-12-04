@@ -55,6 +55,7 @@ Discover and follow the repository's instruction files before making changes. Th
 - Do not edit generated clients, schemas, or other generated artifacts manually.
 - Do not change checked-in production configuration merely to support local development. Prefer ignored local overrides and environment variables.
 - Ordinary setup must not fetch deployed secrets or require credentials for cloud or production systems.
+- Never read, print, or copy secret values (passwords, keys, tokens, credentials embedded in connection strings) into your output, notes, catalogues, or generated docs. Record a secret by its name and where it is read. Mask it when command output would show it.
 - Do not run destructive database, Docker volume, deployment, or worktree commands without explicit authorization. The exception is the disposable proof environment you create in Phase 9, which you may tear down.
 
 ## Phase 1: establish the baseline
@@ -107,7 +108,7 @@ Create an application catalogue with these columns:
 - Runtime and version
 - Start command: the exact current command, if one exists
 - Bindings: ports, protocols, hostnames, paths, or sockets
-- Inputs: environment variables, config files, secrets, command arguments
+- Inputs: environment variables, config files, secrets (by name and source only, never by value), command arguments
 - Dependencies and side effects: databases, storage, other applications, external APIs, mail, telemetry, generated files, filesystem state
 - Lifecycle: what must be ready first, and child processes or resources that need cleanup
 - Worktree concern: what can collide or leak between worktrees, and the isolation decision for each binding
